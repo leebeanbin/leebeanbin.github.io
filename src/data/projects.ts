@@ -11,9 +11,31 @@ export type Project = {
   tags: string[];
   featured: boolean;       // true면 상단 Featured 섹션에 표시
   status?: "active" | "archived" | "wip";  // 선택
+  demo?: string;           // 바로 열어 볼 수 있는 데모 (선택)
+  caseStudy?: string;      // 사례 연구 페이지 (선택)
 };
 
 export const projects: Project[] = [
+  {
+    name: "field-log",
+    url: "https://github.com/leebeanbin/field-log",
+    desc: "해외 현장 팀이 출장 중에 쓴 휴대폰 경비·근무 장부",
+    longDesc: "영수증(사진·PDF·Gmail)을 Claude가 읽어 장부로, 출퇴근·이슈·수집 효율·보고서까지. 7일 동안 54번 고치며 요청·판단·검증을 기록. 단위 80 · 변이 70/70 · 브라우저 26종.",
+    tags: ["JavaScript", "React", "Playwright", "Claude"],
+    featured: true,
+    status: "active",
+    demo: "https://leebeanbin.github.io/field-log/",
+    caseStudy: "https://leebeanbin.github.io/field-log/case-study/",
+  },
+  {
+    name: "memdo",
+    url: "https://github.com/leebeanbin/memdo",
+    desc: "AI 일정 제안 · 캘린더 · 하루 요약 iOS 앱",
+    longDesc: "SwiftUI 앱 + Supabase 백엔드(memdo-backend). 구글 캘린더 양방향 동기화, 오프라인 큐, 위젯, 에이전트 평가 체계.",
+    tags: ["Swift", "Supabase", "TypeScript"],
+    featured: true,
+    status: "active",
+  },
   {
     name: "beanllm",
     url: "https://github.com/leebeanbin/beanllm",
