@@ -20,7 +20,7 @@ export const projects: Project[] = [
     name: "field-log",
     url: "https://github.com/leebeanbin/field-log",
     desc: "해외 현장 팀이 출장 중에 쓴 휴대폰 경비·근무 장부",
-    longDesc: "영수증(사진·PDF·Gmail)을 Claude가 읽어 장부로, 출퇴근·이슈·수집 효율·보고서까지. 7일 동안 55번 고치며 요청·판단·검증을 기록. 단위 81 · 변이 72/72 · 브라우저 27종.",
+    longDesc: "영수증(사진·PDF·Gmail)을 Claude가 읽어 장부로, 출퇴근·이슈·수집 효율·보고서까지. 7일 동안 55번 고치며 요청·판단·검증을 기록. 단위 82 · 변이 73/73 · 브라우저 27종.",
     tags: ["JavaScript", "React", "Playwright", "Claude"],
     featured: true,
     status: "active",
