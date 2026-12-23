@@ -29,6 +29,8 @@ function repoToProject(r: GithubRepo) {
     tags: local?.tags ?? tags,
     featured: true,
     status: local?.status ?? "active" as const,
+    demo: local?.demo,
+    caseStudy: local?.caseStudy,
   };
 }
 
@@ -83,6 +85,8 @@ const others = staticProjects.filter(p =>
             data-desc={p.desc}
             data-long-desc={p.longDesc ?? ""}
             data-status={p.status ?? ""}
+            data-demo={p.demo ?? ""}
+            data-case={p.caseStudy ?? ""}
             data-badges={JSON.stringify(p.tags.map(t => ({ tag: t, src: getBadgeUrl(t) })))}
           >
             <div class="flex items-start justify-between gap-3">
@@ -196,7 +200,9 @@ const others = staticProjects.filter(p =>
           <div id="proj-modal-tags" class="flex flex-wrap gap-1.5 mb-6"></div>
 
           <!-- Actions -->
-          <div class="flex items-center gap-3 pt-4 border-t border-border">
+          <div class="flex flex-wrap items-center gap-2 pt-4 border-t border-border [&>*]:whitespace-nowrap">
+            <a id="proj-modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary hidden text-sm gap-1.5">데모 열기</a>
+            <a id="proj-modal-case" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary hidden text-sm gap-1.5">사례 연구</a>
             <a
               id="proj-modal-link"
               href="#"
@@ -271,6 +277,10 @@ const others = staticProjects.filter(p =>
         });
       }
       if (linkEl) linkEl.href = url;
+      for (const [id, key] of [["proj-modal-demo", "demo"], ["proj-modal-case", "case"]] as const) {
+        const a = document.getElementById(id) as HTMLAnchorElement | null, href = card.dataset[key] ?? "";
+        if (a) { a.href = href || "#"; a.classList.toggle("hidden", !href); a.classList.toggle("inline-flex", !!href); }
+      }
 
       lastFocused = document.activeElement as HTMLElement;
       modal!.classList.remove("hidden");
